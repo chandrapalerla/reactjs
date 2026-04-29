@@ -186,9 +186,20 @@ Component Types:
 			 You want to make components highly customizable for rendering.
 			You are dealing with complex logic (e.g., animations, form handling, or data fetching) that multiple components can share.
 
-- State
-- setState
+- State: State is a component’s memory that controls how the UI looks and behaves over time.
+	Benefits of State
+		Applications become easier to understand
+		Reduced complexity
+		Stateless components become reusable
+		Encourages building many small, simple components
+
 - State vs Props
+														Props	State
+		Can get initial value from parent component?	Yes		Yes
+		Can be changed by parent component?	    		Yes		No
+		Can set default values inside component?		Yes		Yes
+		Can change inside component?					No		Yes
+		Can set initial value for child components?		Yes		Yes
 - Lifting State Up
 
 ## 4. Lifecycle Methods (Class Components)
