@@ -201,6 +201,32 @@ Component Types:
 		Can change inside component?					No		Yes
 		Can set initial value for child components?		Yes		Yes
 - Lifting State Up
+- PropTypes : PropTypes is a runtime type-checking mechanism in React used to validate the props passed to components. It helps catch bugs during development by 			   warning you if the wrong data type is passed.
+npm install prop-types
+		Common PropTypes
+			1. Primitive Types: string, number, object, array, bool, func
+			2. Array of specific type
+				Example: Component.propTypes = {
+						  users: PropTypes.arrayOf(PropTypes.string)
+						};
+			3. Object with specific shape:
+				Example: Component.propTypes = {
+						  user: PropTypes.shape({
+							name: PropTypes.string,
+							age: PropTypes.number
+						  })
+						};
+			4. Strict object shape (no extra fields allowed)
+			    Example: Component.propTypes = {
+						  user: PropTypes.exact({
+							name: PropTypes.string,
+							age: PropTypes.number
+						  })
+						};
+			5. One of (Enum)
+				 Example: Component.propTypes = {
+						  status: PropTypes.oneOf(['success', 'error', 'loading'])
+						};
 
 ## 4. Lifecycle Methods (Class Components)
 - Mounting (componentDidMount)
@@ -240,12 +266,86 @@ Component Types:
 - Form Validation
 
 ## 10. Styling
-- CSS
-- Inline Styling
-- CSS Modules
-- Styled Components
-- Tailwind CSS
-
+- Important things
+		Global Name spacing: Make sure your classes, IDs, and styles do not override or conflict with other styles
+		Dependencies : React itself is lightweight, but styling solutions often require additional libraries or packages.
+		Reusability : Ensure that your styles are reusable and scalable.
+		Dead-code elimination: Avoid keeping styles that are no longer used.
+- CSS : You write normal .css files and import them into components.
+	Example:
+	 .tittle{
+		color: blue;
+		font-size: 24px;
+	 }
+	
+- Inline Styling: Used for dynamic styles
+	Example:
+			 <div
+			  style={{
+				color: isActive ? 'green' : 'red',
+				fontSize: '20px'
+			  }}
+			>
+			  Hello
+			</div>
+		  );
+- CSS Modules : Avoids global CSS conflicts by making styles local to the component.
+	Example:
+		/* Button.module.css */
+		.btn {
+		  background-color: blue;
+		  color: white;
+		}
+		
+		import styles from './Button.module.css';
+		function Button() {
+		  return <button className={styles.btn}>Click</button>;
+		}
+- Styled Components((CSS-in-JS – very popular) : Used heavily in modern React apps
+	npm install styled-components
+- SCSS / SASS (Preprocessor styling)
+	Features: Variables, Nesting,Mixins
+	Example: 
+	$primary: blue;
+	.button {
+	  background: $primary;
+	  &:hover {
+		background: darkblue;
+	  }
+	}
+- Emotion (Modern CSS-in-JS alternative)
+   Similar to styled-components but faster
+   Example: 
+			/** @jsxImportSource @emotion/react */
+			import { css } from '@emotion/react';
+			const style = css`
+			  color: hotpink;
+			`;
+			function App() {
+			  return <div css={style}>Hello</div>;
+			}
+- Tailwind CSS: Utility-first CSS framework
+ Pros
+	Very fast development
+	No CSS files needed
+	Highly responsive design support
+	Best for modern UI (used in production apps, SaaS, startups)
+ Cons
+	HTML looks cluttered
+	Learning curve for utility classes
+	
+	Example:
+		function App() {
+		  return (
+			<button className="bg-blue-500 text-white p-3 rounded hover:bg-blue-700">
+			  Click
+			</button>
+		  );
+		}
+- CSS-in-JS (JSS/Emotion): styles as JavaScript objects with unique generated class names; powerful but adds dependencies and build complexity.
+- Styled Components: styles co-located with JSX via tagged template literals; excellent TypeScript support and automatic critical CSS.
+- Tailwind CSS: utility-first, no custom class names required, built-in purging for production — fastest to learn once you know the utilities.
+- Component Libraries (MUI, Ant Design, shadcn/ui): fastest way to ship consistent UI, but deep customisation is costly.
 ## 11. Routing
 - React Router
 - Route, Link, NavLink
